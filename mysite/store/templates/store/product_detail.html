@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <h4 class="text-success">₱{{ product.price }}</h4>
+        <a href="{% url 'cart_add' product.id %}" class="btn btn-success btn-lg">Add to Cart</a>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary btn-lg">Back</a>
+    </div>
+</div>
+{% endblock %}
